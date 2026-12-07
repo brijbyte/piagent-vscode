@@ -21,9 +21,9 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '26.13.1'
+          node-version: '26.14.0'
 
       - name: Check version against marketplace
         id: check
@@ -94,9 +94,9 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
-          node-version: '26.13.1'
+          node-version: '26.14.0'
 
       - name: Install dependencies
         run: npm install
@@ -116,7 +116,7 @@ jobs:
           npx @vscode/vsce publish -p $VSCE_PAT
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           tag_name: v${{ needs.check-version.outputs.local_version }}
           name: v${{ needs.check-version.outputs.local_version }}
